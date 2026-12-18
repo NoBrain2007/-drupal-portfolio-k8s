@@ -1,0 +1,45 @@
+# Composer dependencies
+/vendor/
+
+# Drupal core
+/web/core/
+
+# Composer-managed modules, themes and profiles
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal local settings
+/web/sites/*/settings.php
+/web/sites/*/settings.local.php
+/web/sites/*/settings.ddev.php
+/web/sites/*/services.local.yml
+
+# Drupal uploaded files
+/web/sites/*/files/
+/web/sites/*/private/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database dumps and backups
+*.sql
+*.sql.gz
+*.dump
+
+# Logs
+*.log
+
+# Node.js dependencies
+node_modules/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
