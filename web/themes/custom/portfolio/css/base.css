@@ -4,21 +4,23 @@
  */
 
 :root {
-  --color-bg: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-text: #1c2430;
-  --color-heading: #111827;
-  --color-muted: #566170;
-  --color-border: #e1e5eb;
-  --color-accent: #0b6b68;
-  --color-accent-strong: #08504e;
-  --color-accent-soft: #e2f1f0;
-  --color-header: #0f1b2d;
-  --color-footer: #0a1422;
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-surface: #121b2c;
+  --color-text: #d3dbe6;
+  --color-heading: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-border: #22304a;
+  --color-accent: #2dd4bf;
+  --color-accent-strong: #5eead4;
+  --color-accent-soft: rgb(45 212 191 / 12%);
+  --color-on-accent: #042f2e;
+  --color-header: #070d18;
+  --color-footer: #050a13;
   --radius: 12px;
   --radius-sm: 6px;
-  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 14px rgb(16 24 40 / 6%);
-  --shadow-hover: 0 2px 4px rgb(16 24 40 / 8%), 0 10px 24px rgb(16 24 40 / 10%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 4px 14px rgb(0 0 0 / 25%);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / 40%), 0 12px 28px rgb(0 0 0 / 35%);
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --container: 72rem;
@@ -111,6 +113,7 @@ pre {
   padding: 1rem;
   color: #e6edf3;
   background: var(--color-header);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 }
 

@@ -41,7 +41,7 @@
   padding: 0.7rem 1.2rem;
   font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: var(--color-on-accent);
   text-decoration: none;
   background: var(--color-accent);
   border: 2px solid var(--color-accent);
@@ -49,7 +49,7 @@
 }
 
 .button:hover {
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-accent-strong);
   border-color: var(--color-accent-strong);
 }
@@ -69,7 +69,10 @@
 .hero {
   padding-block: 4.5rem 4rem;
   color: #e2e8f0;
-  background: linear-gradient(160deg, var(--color-header) 0%, #12324a 100%);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(45 212 191 / 14%), transparent 60%),
+    linear-gradient(160deg, var(--color-header) 0%, #0d2235 100%);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hero__eyebrow {
@@ -140,6 +143,7 @@
 }
 
 .card:hover {
+  border-color: rgb(45 212 191 / 35%);
   box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
@@ -358,7 +362,7 @@
 }
 
 .block--local-tasks-block a.is-active {
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
@@ -404,7 +408,7 @@ select {
   font: inherit;
   color: var(--color-text);
   background: var(--color-surface);
-  border: 1px solid #b8c0cc;
+  border: 1px solid #334155;
   border-radius: var(--radius-sm);
 }
 
@@ -419,7 +423,7 @@ button.form-submit {
   padding: 0.7rem 1.3rem;
   font: inherit;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-accent);
   border: 0;
   border-radius: var(--radius-sm);
