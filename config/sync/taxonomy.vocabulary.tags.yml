@@ -1,0 +1,9 @@
+uuid: 36d36ddf-87f5-4f53-9f84-642caed4281b
+langcode: en
+status: true
+dependencies: {  }
+name: Tags
+vid: tags
+description: 'Free tagging for blog posts'
+weight: 0
+new_revision: false

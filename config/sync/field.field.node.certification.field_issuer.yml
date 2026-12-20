@@ -1,0 +1,19 @@
+uuid: 1db5d5e4-e733-41fe-b7d0-e47f40e6bbb5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_issuer
+    - node.type.certification
+id: node.certification.field_issuer
+field_name: field_issuer
+entity_type: node
+bundle: certification
+label: 'Issuing organisation'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

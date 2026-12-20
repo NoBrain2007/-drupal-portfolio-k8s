@@ -1,0 +1,38 @@
+uuid: a0ca62f9-ceef-4d30-b60c-e6ca31221ea6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_certification_badge
+    - node.type.certification
+  module:
+    - image
+id: node.certification.field_certification_badge
+field_name: field_certification_badge
+entity_type: node
+bundle: certification
+label: Badge
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'certifications/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png jpg jpeg webp'
+  max_filesize: '5 MB'
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

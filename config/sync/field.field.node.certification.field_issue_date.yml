@@ -1,0 +1,21 @@
+uuid: 1c456eb7-d88a-4bb7-b985-6ce58644de16
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_issue_date
+    - node.type.certification
+  module:
+    - datetime
+id: node.certification.field_issue_date
+field_name: field_issue_date
+entity_type: node
+bundle: certification
+label: 'Issue date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

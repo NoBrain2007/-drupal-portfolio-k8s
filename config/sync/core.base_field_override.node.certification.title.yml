@@ -1,0 +1,18 @@
+uuid: cbc8ae83-aab8-41d6-8d5a-7d2d43a97a87
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.certification
+id: node.certification.title
+field_name: title
+entity_type: node
+bundle: certification
+label: 'Certification name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

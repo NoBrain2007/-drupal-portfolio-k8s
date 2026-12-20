@@ -1,0 +1,22 @@
+uuid: 14a37ea1-25cf-4ac9-bbf4-23f2f8496bf1
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.work_experience
+id: node.work_experience.promote
+field_name: promote
+entity_type: node
+bundle: work_experience
+label: Promoted
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

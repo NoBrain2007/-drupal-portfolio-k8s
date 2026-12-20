@@ -1,0 +1,20 @@
+uuid: 4d1f2617-91db-4f22-8ca0-860a4afb9b07
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - portfolio
+id: portfolio_content
+theme: portfolio
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

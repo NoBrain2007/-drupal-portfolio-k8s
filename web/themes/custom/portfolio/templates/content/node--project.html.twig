@@ -1,0 +1,86 @@
+{#
+/**
+ * @file
+ * Project, full view: a case study layout.
+ */
+#}
+{% set status_labels = {
+  'planned': 'Planned'|t,
+  'in_progress': 'In progress'|t,
+  'completed': 'Completed'|t,
+  'maintained': 'Actively maintained'|t,
+} %}
+<article{{ attributes.addClass('node', 'node--project', 'project') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <header class="project__header">
+    {% if not node.field_project_category.isEmpty() %}
+      <p class="eyebrow">{{ node.field_project_category.entity.label }}</p>
+    {% endif %}
+    <div class="lead">{{ content.field_project_summary }}</div>
+
+    <ul class="project__meta">
+      {% if node.field_project_status.value %}
+        <li><span class="status">{{ status_labels[node.field_project_status.value] }}</span></li>
+      {% endif %}
+      {% if node.field_start_date.value %}
+        <li><strong>{{ 'Started'|t }}</strong> {{ node.field_start_date.value|date('F Y') }}</li>
+      {% endif %}
+      {% if node.field_completion_date.value %}
+        <li><strong>{{ 'Completed'|t }}</strong> {{ node.field_completion_date.value|date('F Y') }}</li>
+      {% endif %}
+      {% if not node.field_github_repository.isEmpty() %}
+        <li>{{ link('Source code'|t, node.field_github_repository.0.getUrl()) }}</li>
+      {% endif %}
+      {% if not node.field_live_demo.isEmpty() %}
+        <li>{{ link('Live demo'|t, node.field_live_demo.0.getUrl()) }}</li>
+      {% endif %}
+    </ul>
+  </header>
+
+  {% if not node.field_project_thumbnail.isEmpty() %}
+    <figure class="project__image">{{ content.field_project_thumbnail }}</figure>
+  {% endif %}
+
+  {% if not node.field_technologies.isEmpty() %}
+    <section class="project__section">
+      <h2>{{ 'Technologies'|t }}</h2>
+      {{ content.field_technologies }}
+    </section>
+  {% endif %}
+
+  <section class="project__section prose">
+    <h2>{{ 'Overview'|t }}</h2>
+    {{ content.field_project_description }}
+  </section>
+
+  {% if not node.field_architecture_diagram.isEmpty() %}
+    <section class="project__section">
+      <h2>{{ 'Architecture'|t }}</h2>
+      {{ content.field_architecture_diagram }}
+    </section>
+  {% endif %}
+
+  {% for field, heading in {
+    'field_challenges': 'Challenges'|t,
+    'field_solutions': 'Solutions'|t,
+    'field_outcomes': 'Outcomes'|t,
+  } %}
+    {% if not node.get(field).isEmpty() %}
+      <section class="project__section prose">
+        <h2>{{ heading }}</h2>
+        {{ content[field] }}
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  {{ content|without(
+    'field_project_category', 'field_project_summary', 'field_project_status',
+    'field_start_date', 'field_completion_date', 'field_github_repository',
+    'field_live_demo', 'field_project_thumbnail', 'field_technologies',
+    'field_project_description', 'field_architecture_diagram',
+    'field_challenges', 'field_solutions', 'field_outcomes',
+    'field_featured_project', 'links'
+  ) }}
+</article>

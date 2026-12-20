@@ -1,0 +1,15 @@
+uuid: e04e4395-caac-469f-804c-c6e90bab4138
+langcode: en
+status: true
+dependencies: {  }
+name: portfolio_wide
+label: 'Portfolio wide (1200 wide)'
+effects:
+  65c3b769-cc65-49a1-b678-5a97ef01b0ae:
+    uuid: 65c3b769-cc65-49a1-b678-5a97ef01b0ae
+    id: image_scale
+    weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false

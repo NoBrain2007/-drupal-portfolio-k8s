@@ -1,0 +1,17 @@
+uuid: e2dc7ff6-f60f-4957-8d10-2e0a28e04efb
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'Basic page'
+type: page
+description: 'Static pages such as Home and About.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

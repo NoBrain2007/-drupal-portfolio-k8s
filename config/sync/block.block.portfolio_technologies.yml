@@ -1,0 +1,29 @@
+uuid: 19f931bd-fde1-44dc-b6d2-20cdd22b09c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.technologies
+  module:
+    - system
+    - views
+  theme:
+    - portfolio
+id: portfolio_technologies
+theme: portfolio
+region: content
+weight: 10
+provider: null
+plugin: 'views_block:technologies-block_1'
+settings:
+  id: 'views_block:technologies-block_1'
+  label: Technologies
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /skills

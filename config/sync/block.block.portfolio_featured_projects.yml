@@ -1,0 +1,29 @@
+uuid: ae4d0621-6a69-4ce6-9e65-b7ea4bdb4230
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.projects
+  module:
+    - system
+    - views
+  theme:
+    - portfolio
+id: portfolio_featured_projects
+theme: portfolio
+region: content
+weight: 10
+provider: null
+plugin: 'views_block:projects-block_featured'
+settings:
+  id: 'views_block:projects-block_featured'
+  label: 'Featured projects'
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

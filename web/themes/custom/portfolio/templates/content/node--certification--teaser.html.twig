@@ -1,0 +1,24 @@
+{# Certification card on the Certifications page. #}
+<article{{ attributes.addClass('card', 'card--cert') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {% if not node.field_certification_badge.isEmpty() %}
+    <div class="card__badge">{{ content.field_certification_badge }}</div>
+  {% endif %}
+  <div class="card__body">
+    {% if node.field_issuer.value %}
+      <p class="eyebrow">{{ node.field_issuer.value }}</p>
+    {% endif %}
+    <{{ heading_level }} class="card__title">{{ label }}</{{ heading_level }}>
+    {% if node.field_issue_date.value or node.field_expiry_date.value %}
+      <p class="meta">
+        {% if node.field_issue_date.value %}{{ 'Issued'|t }} {{ node.field_issue_date.value|date('M Y') }}{% endif %}
+        {% if node.field_expiry_date.value %} &middot; {{ 'Expires'|t }} {{ node.field_expiry_date.value|date('M Y') }}{% endif %}
+      </p>
+    {% endif %}
+    <div class="card__text">{{ content.field_body }}</div>
+    {% if not node.field_credential_url.isEmpty() %}
+      <p class="card__footer">{{ link('Verify credential'|t, node.field_credential_url.0.getUrl()) }}</p>
+    {% endif %}
+  </div>
+</article>

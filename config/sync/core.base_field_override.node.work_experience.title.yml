@@ -1,0 +1,18 @@
+uuid: bd6b6068-8f2c-4362-af78-5d71628441b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.work_experience
+id: node.work_experience.title
+field_name: title
+entity_type: node
+bundle: work_experience
+label: 'Job title'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

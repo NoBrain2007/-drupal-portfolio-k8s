@@ -1,0 +1,9 @@
+uuid: c91e1891-36e8-4726-86d9-75b53b11fee5
+langcode: en
+status: true
+dependencies: {  }
+name: Technologies
+vid: technologies
+description: 'Tools, languages and platforms used in projects'
+weight: 0
+new_revision: false

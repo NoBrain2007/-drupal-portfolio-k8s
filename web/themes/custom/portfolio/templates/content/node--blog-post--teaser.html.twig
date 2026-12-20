@@ -1,0 +1,13 @@
+{# Blog post card, used by the Blog listing and the Latest posts block. #}
+<article{{ attributes.addClass('card', 'card--post') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {% if not node.field_featured_image.isEmpty() %}
+    <div class="card__media">{{ content.field_featured_image }}</div>
+  {% endif %}
+  <div class="card__body">
+    <p class="meta"><time datetime="{{ node.created.value|date('c') }}">{{ node.created.value|date('j M Y') }}</time></p>
+    <{{ heading_level }} class="card__title"><a href="{{ url }}" rel="bookmark">{{ label }}</a></{{ heading_level }}>
+    <div class="card__text">{{ content.field_summary }}</div>
+  </div>
+</article>

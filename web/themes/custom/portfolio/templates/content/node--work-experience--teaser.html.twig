@@ -1,0 +1,17 @@
+{# Work experience entry on the Experience timeline. #}
+<article{{ attributes.addClass('timeline__item') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  <{{ heading_level }} class="timeline__title">{{ label }}</{{ heading_level }}>
+  <p class="timeline__meta">
+    {{ node.field_company.value }}{% if node.field_location.value %} &middot; {{ node.field_location.value }}{% endif %}
+    {% if node.field_start_date.value %}
+      <br>{{ node.field_start_date.value|date('M Y') }} &ndash;
+      {% if node.field_current_role.value %}{{ 'Present'|t }}{% elseif node.field_end_date.value %}{{ node.field_end_date.value|date('M Y') }}{% endif %}
+    {% elseif node.field_current_role.value %}
+      <br>{{ 'Current role'|t }}
+    {% endif %}
+  </p>
+  <div class="prose">{{ content.field_body }}</div>
+  {{ content.field_skills }}
+</article>

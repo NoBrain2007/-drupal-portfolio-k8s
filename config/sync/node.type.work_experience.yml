@@ -1,0 +1,17 @@
+uuid: 7bac6c4b-e44d-4147-ad76-5b3b42435db4
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'Work Experience'
+type: work_experience
+description: 'Roles in your employment history, shown on the Experience timeline.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,20 @@
+uuid: 47ee6b1e-2dfa-470c-b189-40333413beeb
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+id: node.field_expiry_date
+field_name: field_expiry_date
+entity_type: node
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

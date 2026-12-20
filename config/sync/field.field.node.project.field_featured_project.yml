@@ -1,0 +1,23 @@
+uuid: ff977935-aad0-41bd-b20d-c537ae7c2f7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_project
+    - node.type.project
+id: node.project.field_featured_project
+field_name: field_featured_project
+entity_type: node
+bundle: project
+label: 'Featured Project'
+description: 'Show this project on the homepage.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Featured
+  off_label: 'Not featured'
+field_type: boolean

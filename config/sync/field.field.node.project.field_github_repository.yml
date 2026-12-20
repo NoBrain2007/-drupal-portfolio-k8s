@@ -1,0 +1,23 @@
+uuid: ef812010-dc87-4547-825d-38c99afbb356
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_github_repository
+    - node.type.project
+  module:
+    - link
+id: node.project.field_github_repository
+field_name: field_github_repository
+entity_type: node
+bundle: project
+label: 'GitHub Repository'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

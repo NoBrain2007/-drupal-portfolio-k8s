@@ -1,0 +1,16 @@
+name: Portfolio
+type: theme
+description: 'Custom theme for the Ameya Lonare portfolio.'
+package: Custom
+core_version_requirement: ^11
+base theme: false
+libraries:
+  - portfolio/global
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  highlighted: Highlighted
+  content: Content
+  footer: Footer
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

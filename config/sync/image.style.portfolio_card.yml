@@ -1,0 +1,15 @@
+uuid: faacf77e-5c8a-4353-86e1-9d6e0dedd94f
+langcode: en
+status: true
+dependencies: {  }
+name: portfolio_card
+label: 'Portfolio card (800×450)'
+effects:
+  ebc6761f-fc8d-487e-8d81-0d24efde4517:
+    uuid: ebc6761f-fc8d-487e-8d81-0d24efde4517
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 800
+      height: 450
+      anchor: center-center

@@ -1,0 +1,43 @@
+uuid: 9134341c-a0c3-4ad4-927b-95e4a80a5769
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.blog_post.field_blog_category
+    - field.field.node.blog_post.field_body
+    - field.field.node.blog_post.field_featured_image
+    - field.field.node.blog_post.field_summary
+    - field.field.node.blog_post.field_tags
+    - image.style.portfolio_card
+    - node.type.blog_post
+  module:
+    - image
+id: node.blog_post.teaser
+targetEntityType: node
+bundle: blog_post
+mode: teaser
+content:
+  field_featured_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: portfolio_card
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_blog_category: true
+  field_body: true
+  field_tags: true
+  links: true

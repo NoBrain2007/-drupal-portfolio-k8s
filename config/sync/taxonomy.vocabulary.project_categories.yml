@@ -1,0 +1,9 @@
+uuid: 57c33107-59c2-48b3-8aaa-ed21d4f0f214
+langcode: en
+status: true
+dependencies: {  }
+name: 'Project Categories'
+vid: project_categories
+description: 'Type of project, e.g. Automation, Web Development'
+weight: 0
+new_revision: false

@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Front page: hero built from Basic site settings (name and slogan), then the
+ * Home page content and the front-page blocks in the content region.
+ */
+#}
+<div class="site">
+  {% include '@portfolio/includes/site-header.html.twig' %}
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      {% if site_slogan %}
+        <p class="hero__eyebrow">{{ site_slogan }}</p>
+      {% endif %}
+      <h1 id="hero-title" class="hero__title">{{ site_name }}</h1>
+      <div class="hero__actions">
+        <a class="button" href="{{ path('view.projects.page_1') }}">{{ 'View projects'|t }}</a>
+        <a class="button button--secondary" href="{{ path('contact.site_page') }}">{{ 'Get in touch'|t }}</a>
+      </div>
+    </div>
+  </section>
+
+  {% if page.highlighted %}
+    <div class="container">{{ page.highlighted }}</div>
+  {% endif %}
+
+  <main id="main-content" class="site-main site-main--front" tabindex="-1">
+    <div class="container">
+      {{ page.content }}
+    </div>
+  </main>
+
+  {% include '@portfolio/includes/site-footer.html.twig' %}
+</div>

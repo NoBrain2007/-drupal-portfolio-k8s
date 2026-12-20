@@ -1,0 +1,43 @@
+uuid: bbeb6cac-5aaf-45b3-879a-5731e8d1dcfa
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.work_experience.field_body
+    - field.field.node.work_experience.field_company
+    - field.field.node.work_experience.field_current_role
+    - field.field.node.work_experience.field_end_date
+    - field.field.node.work_experience.field_location
+    - field.field.node.work_experience.field_skills
+    - field.field.node.work_experience.field_start_date
+    - node.type.work_experience
+  module:
+    - text
+id: node.work_experience.teaser
+targetEntityType: node
+bundle: work_experience
+mode: teaser
+content:
+  field_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_skills:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_company: true
+  field_current_role: true
+  field_end_date: true
+  field_location: true
+  field_start_date: true
+  links: true

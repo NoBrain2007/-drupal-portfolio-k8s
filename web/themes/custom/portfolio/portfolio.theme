@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Preprocess functions for the Portfolio theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\CacheableMetadata;
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ *
+ * Exposes the site name and slogan (Configuration > Basic site settings) so
+ * the homepage hero stays editable in Drupal.
+ */
+function portfolio_preprocess_page(array &$variables): void {
+  $config = \Drupal::config('system.site');
+  $variables['site_name'] = $config->get('name');
+  $variables['site_slogan'] = $config->get('slogan');
+  CacheableMetadata::createFromRenderArray($variables)
+    ->addCacheableDependency($config)
+    ->applyTo($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ *
+ * Teasers on the front page sit under an h2 block title, so their headings
+ * drop to h3 to keep the document outline correct.
+ */
+function portfolio_preprocess_node(array &$variables): void {
+  $variables['heading_level'] = 'h2';
+  if ($variables['view_mode'] === 'teaser' && \Drupal::service('path.matcher')->isFrontPage()) {
+    $variables['heading_level'] = 'h3';
+  }
+  $variables['#cache']['contexts'][] = 'url.path.is_front';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for taxonomy term templates.
+ *
+ * Top-level Technical Skills terms are groups; list their child terms.
+ */
+function portfolio_preprocess_taxonomy_term(array &$variables): void {
+  $term = $variables['term'];
+  if ($term->bundle() !== 'technical_skills') {
+    return;
+  }
+  // Child terms are listed inside their group, so skip them as rows.
+  $variables['skill_is_child'] = (int) $term->get('parent')->target_id !== 0;
+  $children = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->loadChildren($term->id(), 'technical_skills');
+  uasort($children, static fn($a, $b) => [$a->getWeight(), $a->label()] <=> [$b->getWeight(), $b->label()]);
+  $variables['skill_children'] = array_values(array_map(static fn($child) => $child->label(), $children));
+  $variables['#cache']['tags'][] = 'taxonomy_term_list:technical_skills';
+}

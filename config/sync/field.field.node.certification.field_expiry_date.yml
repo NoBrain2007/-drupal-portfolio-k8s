@@ -1,0 +1,21 @@
+uuid: f494c0ac-3888-4925-a53c-82cf7f5eac87
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_expiry_date
+    - node.type.certification
+  module:
+    - datetime
+id: node.certification.field_expiry_date
+field_name: field_expiry_date
+entity_type: node
+bundle: certification
+label: 'Expiry date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

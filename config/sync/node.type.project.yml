@@ -1,0 +1,17 @@
+uuid: ced5ef5e-149a-46fc-ba11-4612d4f29c71
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Project
+type: project
+description: 'Use this content type to showcase technical projects, including their objectives, architecture, technologies, implementation details and outcomes.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

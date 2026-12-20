@@ -1,0 +1,104 @@
+uuid: e9fefcaf-b817-40e7-afe9-b8920cf31366
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.project.field_architecture_diagram
+    - field.field.node.project.field_challenges
+    - field.field.node.project.field_completion_date
+    - field.field.node.project.field_featured_project
+    - field.field.node.project.field_github_repository
+    - field.field.node.project.field_live_demo
+    - field.field.node.project.field_outcomes
+    - field.field.node.project.field_project_category
+    - field.field.node.project.field_project_description
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_project_summary
+    - field.field.node.project.field_project_thumbnail
+    - field.field.node.project.field_solutions
+    - field.field.node.project.field_start_date
+    - field.field.node.project.field_technologies
+    - image.style.portfolio_wide
+    - node.type.project
+  module:
+    - image
+    - text
+id: node.project.default
+targetEntityType: node
+bundle: project
+mode: default
+content:
+  field_architecture_diagram:
+    type: image
+    label: hidden
+    settings:
+      image_link: file
+      image_style: portfolio_wide
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_challenges:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_outcomes:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_project_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_project_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_project_thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: portfolio_wide
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_solutions:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_technologies:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_completion_date: true
+  field_featured_project: true
+  field_github_repository: true
+  field_live_demo: true
+  field_project_category: true
+  field_project_status: true
+  field_start_date: true
+  links: true

@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Default node template: Basic page, Blog post, Certification and Work
+ * Experience full views. The page title block prints the h1.
+ */
+#}
+<article{{ attributes.addClass('node', 'node--' ~ node.bundle|clean_class, view_mode ? 'node--' ~ view_mode|clean_class) }}>
+  {{ title_prefix }}
+  {% if not page %}
+    <{{ heading_level }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></{{ heading_level }}>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if node.bundle == 'blog_post' %}
+    <p class="meta">{{ 'Published'|t }} <time datetime="{{ node.created.value|date('c') }}">{{ node.created.value|date('j F Y') }}</time></p>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

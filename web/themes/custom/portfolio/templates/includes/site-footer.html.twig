@@ -1,0 +1,7 @@
+{# Shared site footer, included by the page templates. #}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>&copy; {{ 'now'|date('Y') }} {{ site_name }}. {{ 'Built with Drupal.'|t }}</p>
+    {{ page.footer }}
+  </div>
+</footer>

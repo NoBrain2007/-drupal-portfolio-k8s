@@ -1,0 +1,9 @@
+uuid: 360cfdfa-fbfb-4777-8e79-87b2ea63e4fb
+langcode: en
+status: true
+dependencies: {  }
+name: 'Blog Categories'
+vid: blog_categories
+description: 'Main topic of a blog post'
+weight: 0
+new_revision: false

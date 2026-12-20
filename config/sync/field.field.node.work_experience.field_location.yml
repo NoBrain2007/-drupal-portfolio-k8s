@@ -1,0 +1,19 @@
+uuid: 8505e71b-1210-4671-aa24-8b886aefaefc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_location
+    - node.type.work_experience
+id: node.work_experience.field_location
+field_name: field_location
+entity_type: node
+bundle: work_experience
+label: Location
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

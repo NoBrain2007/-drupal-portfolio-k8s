@@ -1,0 +1,186 @@
+uuid: f3c07196-a83e-4aa1-89a8-3f43bbfa4e9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.project.field_architecture_diagram
+    - field.field.node.project.field_challenges
+    - field.field.node.project.field_completion_date
+    - field.field.node.project.field_featured_project
+    - field.field.node.project.field_github_repository
+    - field.field.node.project.field_live_demo
+    - field.field.node.project.field_outcomes
+    - field.field.node.project.field_project_category
+    - field.field.node.project.field_project_description
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_project_summary
+    - field.field.node.project.field_project_thumbnail
+    - field.field.node.project.field_solutions
+    - field.field.node.project.field_start_date
+    - field.field.node.project.field_technologies
+    - image.style.thumbnail
+    - node.type.project
+  module:
+    - datetime
+    - image
+    - link
+    - path
+    - text
+id: node.project.default
+targetEntityType: node
+bundle: project
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 117
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_architecture_diagram:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_challenges:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_completion_date:
+    type: datetime_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_project:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_github_repository:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: 'https://'
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_live_demo:
+    type: link_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_url: 'https://'
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_outcomes:
+    type: text_textarea
+    weight: 7
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_category:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_project_description:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_status:
+    type: options_select
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_project_summary:
+    type: string_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_thumbnail:
+    type: image_image
+    weight: 12
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_solutions:
+    type: text_textarea
+    weight: 13
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_start_date:
+    type: datetime_default
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_technologies:
+    type: entity_reference_autocomplete_tags
+    weight: 15
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 118
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 119
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 116
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

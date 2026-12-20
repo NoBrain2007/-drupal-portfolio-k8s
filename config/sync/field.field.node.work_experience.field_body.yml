@@ -1,0 +1,26 @@
+uuid: a955470d-bb92-4bdf-a231-57d113012eeb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.basic_html
+    - filter.format.full_html
+    - node.type.work_experience
+  module:
+    - text
+id: node.work_experience.field_body
+field_name: field_body
+entity_type: node
+bundle: work_experience
+label: 'Responsibilities and highlights'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - full_html
+field_type: text_long

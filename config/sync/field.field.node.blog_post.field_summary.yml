@@ -1,0 +1,19 @@
+uuid: e95deebe-bccd-4212-b19c-90faeb5e5a86
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.blog_post
+id: node.blog_post.field_summary
+field_name: field_summary
+entity_type: node
+bundle: blog_post
+label: Summary
+description: 'One or two sentences shown on blog cards.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

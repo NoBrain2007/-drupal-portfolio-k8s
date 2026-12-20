@@ -1,0 +1,19 @@
+uuid: 0f79f03f-9bf0-408a-8ff9-2c868e37ffe9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_outcomes
+field_name: field_outcomes
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

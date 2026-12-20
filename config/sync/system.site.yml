@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: 702130fd-5033-488c-9773-788110ba3afb
+name: 'Ameya Lonare'
+mail: admin@example.com
+slogan: 'Digital Experience Support Specialist'
+page:
+  403: ''
+  404: ''
+  front: /node/1
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

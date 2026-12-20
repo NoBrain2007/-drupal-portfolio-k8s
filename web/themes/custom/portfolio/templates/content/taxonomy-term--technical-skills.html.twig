@@ -1,0 +1,18 @@
+{# A top-level Technical Skills term with its child skills as chips. #}
+{% if not skill_is_child or page %}
+  <section{{ attributes.addClass('skill-group') }}>
+    {{ title_prefix }}
+    {% if not page %}
+      <h2 class="skill-group__title">{{ term.label }}</h2>
+    {% endif %}
+    {{ title_suffix }}
+    {% if skill_children %}
+      <ul class="chips">
+        {% for skill in skill_children %}
+          <li class="chip">{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {{ content }}
+  </section>
+{% endif %}

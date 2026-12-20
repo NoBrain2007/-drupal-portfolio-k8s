@@ -1,0 +1,15 @@
+uuid: dec6d432-4531-4897-8fbd-1019a76aa1ba
+langcode: en
+status: true
+dependencies: {  }
+name: portfolio_badge
+label: 'Portfolio badge (160×160)'
+effects:
+  e0ecb722-7c47-41d1-82cc-f4b89f53cdd1:
+    uuid: e0ecb722-7c47-41d1-82cc-f4b89f53cdd1
+    id: image_scale
+    weight: 0
+    data:
+      width: 160
+      height: 160
+      upscale: false

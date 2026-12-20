@@ -1,0 +1,7 @@
+{% extends 'block.html.twig' %}
+{% set attributes = attributes.addClass('site-branding') %}
+{% block content %}
+  {% if site_name %}
+    <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
+  {% endif %}
+{% endblock %}

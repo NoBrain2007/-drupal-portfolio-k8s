@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Portfolio page layout.
+ *
+ * Regions: header, primary_menu, highlighted, content, footer.
+ */
+#}
+<div class="site">
+  {% include '@portfolio/includes/site-header.html.twig' %}
+
+  {% if page.highlighted %}
+    <div class="container">{{ page.highlighted }}</div>
+  {% endif %}
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div class="container">
+      {{ page.content }}
+    </div>
+  </main>
+
+  {% include '@portfolio/includes/site-footer.html.twig' %}
+</div>

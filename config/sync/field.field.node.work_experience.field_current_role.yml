@@ -1,0 +1,23 @@
+uuid: 1be007f2-a489-4f86-a81f-a392620bc095
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_current_role
+    - node.type.work_experience
+id: node.work_experience.field_current_role
+field_name: field_current_role
+entity_type: node
+bundle: work_experience
+label: 'Current role'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Current
+  off_label: Past
+field_type: boolean

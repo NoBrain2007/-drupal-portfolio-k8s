@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Block wrapper with BEM classes. Front-page sections and the technologies
+ * block get extra classes by block ID.
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block--' ~ plugin_id|clean_class,
+    elements['#id'] in ['portfolio_featured_projects', 'portfolio_latest_posts'] ? 'block--front-section',
+    elements['#id'] == 'portfolio_technologies' ? 'block--technologies',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

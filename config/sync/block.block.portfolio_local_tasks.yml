@@ -1,0 +1,20 @@
+uuid: 87076747-3c57-4667-b9fd-d47ecded323d
+langcode: en
+status: true
+dependencies:
+  theme:
+    - portfolio
+id: portfolio_local_tasks
+theme: portfolio
+region: highlighted
+weight: 10
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

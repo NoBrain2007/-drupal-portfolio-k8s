@@ -1,0 +1,115 @@
+uuid: b0a11cae-ded7-4eb6-973e-13e1e7940350
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.certification.field_body
+    - field.field.node.certification.field_certification_badge
+    - field.field.node.certification.field_credential_url
+    - field.field.node.certification.field_expiry_date
+    - field.field.node.certification.field_issue_date
+    - field.field.node.certification.field_issuer
+    - field.field.node.certification.field_skills
+    - image.style.thumbnail
+    - node.type.certification
+  module:
+    - datetime
+    - image
+    - link
+    - path
+    - text
+id: node.certification.default
+targetEntityType: node
+bundle: certification
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 109
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_certification_badge:
+    type: image_image
+    weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_credential_url:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: 'https://'
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_expiry_date:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_issue_date:
+    type: datetime_default
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_issuer:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_skills:
+    type: options_buttons
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 110
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 111
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 108
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

@@ -1,0 +1,48 @@
+uuid: 7e834224-8529-4e95-a4a3-9afd97a55b21
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.certification.field_body
+    - field.field.node.certification.field_certification_badge
+    - field.field.node.certification.field_credential_url
+    - field.field.node.certification.field_expiry_date
+    - field.field.node.certification.field_issue_date
+    - field.field.node.certification.field_issuer
+    - field.field.node.certification.field_skills
+    - image.style.portfolio_badge
+    - node.type.certification
+  module:
+    - image
+    - text
+id: node.certification.teaser
+targetEntityType: node
+bundle: certification
+mode: teaser
+content:
+  field_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_certification_badge:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: portfolio_badge
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_credential_url: true
+  field_expiry_date: true
+  field_issue_date: true
+  field_issuer: true
+  field_skills: true
+  links: true

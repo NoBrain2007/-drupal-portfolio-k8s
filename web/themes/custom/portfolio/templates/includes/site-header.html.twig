@@ -1,0 +1,15 @@
+{# Shared site header, included by the page templates. #}
+<header class="site-header">
+  <div class="container site-header__inner">
+    {{ page.header }}
+    {% if page.primary_menu %}
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ 'Menu'|t }}</span>
+      </button>
+      <div id="primary-nav" class="primary-nav">
+        {{ page.primary_menu }}
+      </div>
+    {% endif %}
+  </div>
+</header>

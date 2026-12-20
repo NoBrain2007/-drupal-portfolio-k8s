@@ -1,0 +1,29 @@
+uuid: 3ac4fa65-2605-4096-add9-51d298706320
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_technologies
+    - node.type.project
+    - taxonomy.vocabulary.technologies
+id: node.project.field_technologies
+field_name: field_technologies
+entity_type: node
+bundle: project
+label: Technologies
+description: 'Type to search; new technologies are created automatically.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      technologies: technologies
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: technologies
+field_type: entity_reference

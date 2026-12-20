@@ -1,0 +1,26 @@
+uuid: be75d136-0b47-44fd-bf57-3eea11d487a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_description
+    - filter.format.basic_html
+    - filter.format.full_html
+    - node.type.project
+  module:
+    - text
+id: node.project.field_project_description
+field_name: field_project_description
+entity_type: node
+bundle: project
+label: 'Project Description'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - full_html
+field_type: text_long

@@ -1,0 +1,29 @@
+uuid: 695fb9a8-fda4-4642-8a75-191e7d81cc83
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_skills
+    - node.type.work_experience
+    - taxonomy.vocabulary.technical_skills
+id: node.work_experience.field_skills
+field_name: field_skills
+entity_type: node
+bundle: work_experience
+label: 'Skills used'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      technical_skills: technical_skills
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

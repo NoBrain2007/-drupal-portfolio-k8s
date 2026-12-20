@@ -1,0 +1,9 @@
+uuid: 92dc1afe-068f-4613-a9f5-df01d8cbe093
+langcode: en
+status: true
+dependencies: {  }
+name: 'Technical Skills'
+vid: technical_skills
+description: 'Skills grouped under top-level terms; shown on the Skills page'
+weight: 0
+new_revision: false

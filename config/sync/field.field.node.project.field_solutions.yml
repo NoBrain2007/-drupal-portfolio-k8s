@@ -1,0 +1,26 @@
+uuid: 03899197-ee18-4011-be52-8ae2c7f839d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_solutions
+    - filter.format.basic_html
+    - filter.format.full_html
+    - node.type.project
+  module:
+    - text
+id: node.project.field_solutions
+field_name: field_solutions
+entity_type: node
+bundle: project
+label: Solutions
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - full_html
+field_type: text_long

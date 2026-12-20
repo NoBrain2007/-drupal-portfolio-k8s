@@ -1,0 +1,19 @@
+uuid: 20d4eabe-1e94-4948-b4e4-88fff1d8c6c6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_solutions
+field_name: field_solutions
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

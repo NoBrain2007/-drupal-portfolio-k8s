@@ -1,0 +1,19 @@
+uuid: 3acb81b4-b95d-4546-b9fc-8a5a30bf86ea
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_project_summary
+field_name: field_project_summary
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

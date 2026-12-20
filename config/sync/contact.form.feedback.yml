@@ -1,0 +1,12 @@
+uuid: c5706997-d4a3-47d9-ad48-f1fa1e71a74d
+langcode: en
+status: true
+dependencies: {  }
+id: feedback
+label: 'Get in touch'
+recipients:
+  - admin@example.com
+reply: ''
+weight: 0
+message: 'Thanks for your message. I will reply as soon as I can.'
+redirect: null
