@@ -11,7 +11,6 @@
 /web/libraries/
 
 # Drupal local settings
-/web/sites/*/settings.php
 /web/sites/*/settings.local.php
 /web/sites/*/settings.ddev.php
 /web/sites/*/services.local.yml
