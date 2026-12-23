@@ -1,0 +1,85 @@
+DRUPAL PORTFOLIO - KUBERNETES RUNBOOK
+=====================================
+
+0. BEFORE ANYTHING
+   - Start Docker Desktop and wait for "Engine running".
+   - Open Ubuntu and go to the project:
+       cd ~/projects/drupal-portfolio
+
+
+1. NORMAL DAY (cluster already exists)
+   1.1 Start the cluster:
+         k3d cluster start portfolio
+   1.2 Wait until every pod shows 1/1 Running:
+         kubectl get pods
+   1.3 Open the site:
+         http://localhost:8081
+   1.4 End of day, stop it (data is kept):
+         k3d cluster stop portfolio
+
+
+2. REBUILD FROM SCRATCH (cluster deleted / new laptop)
+   2.1 Build the image:
+         docker build -t portfolio:0.2 .
+   2.2 Create the cluster (1 server + 2 workers, site on port 8081):
+         k3d cluster create portfolio --agents 2 -p "8081:80@loadbalancer"
+   2.3 Copy the image into the cluster:
+         k3d image import portfolio:0.2 -c portfolio
+   2.4 Create the secret (NOT stored in git):
+         kubectl create secret generic portfolio-secrets \
+           --from-literal=DB_PASSWORD="$(openssl rand -hex 16)" \
+           --from-literal=HASH_SALT="$(openssl rand -hex 32)"
+   2.5 Start Postgres, wait for postgres-0 to be Running:
+         kubectl apply -f k8s/postgres.yaml
+         kubectl get pods
+   2.6 Copy the database from DDEV:
+         ddev start
+         ddev exec -s db pg_dump -U db --no-owner --no-privileges db > /tmp/portfolio.sql </dev/null
+         head -3 /tmp/portfolio.sql
+             -> must start with "--". If not, run ddev exec again.
+         kubectl exec -i postgres-0 -- psql -U drupal -d drupal -v ON_ERROR_STOP=1 < /tmp/portfolio.sql
+   2.7 Start Drupal and the autoscaler:
+         kubectl apply -f k8s/drupal.yaml -f k8s/hpa.yaml
+         kubectl get pods
+             -> wait for the portfolio-... pods to show 1/1
+   2.8 Open http://localhost:8081
+
+
+3. REFRESH THE CLUSTER DATABASE FROM DDEV (after editing content in DDEV)
+   3.1 Empty the cluster database:
+         kubectl exec postgres-0 -- psql -U drupal -d drupal -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+   3.2 Repeat step 2.6.
+
+
+4. AFTER CHANGING SITE CODE
+   4.1 Build with a NEW tag each time (0.3, 0.4, ...):
+         docker build -t portfolio:0.3 .
+   4.2 Copy it into the cluster:
+         k3d image import portfolio:0.3 -c portfolio
+   4.3 Change "image: portfolio:0.2" in k8s/drupal.yaml to the new tag, then:
+         kubectl apply -f k8s/drupal.yaml
+   4.4 Commit the change to git.
+
+
+5. LOAD TEST (watch it autoscale)
+   5.1 Terminal 2, watch the autoscaler:
+         kubectl get hpa -w
+   5.2 Terminal 1, run k6 for 3 minutes:
+         kubectl run k6 --rm -i --restart=Never --image=grafana/k6 -- run - < loadtest/k6.js
+   5.3 Pods go 2 -> 8 within ~30 s. They scale back down ~5 minutes after the load stops.
+   5.4 Last result: 28,100 requests, 0 failed, p95 245 ms, scaled 2 -> 8 pods.
+
+
+6. TROUBLESHOOTING
+   - "failed to connect to the docker API at npipe..."
+       -> Docker Desktop is not running. Start it.
+   - Pods stuck at 0/1:
+         kubectl logs deploy/portfolio --tail=5
+       -> status 400 = Drupal rejects the hostname (trusted_host_patterns).
+   - Downloads from GitHub stall at 0 bytes in Ubuntu:
+       -> Download in the Windows browser, then copy from
+          /mnt/c/Users/Ameya Lonare/Downloads
+   - "jobs extension is enabled but not ready" from ddev:
+       -> harmless Docker Desktop noise, ignore.
+   - Delete the whole cluster (all cluster data is lost):
+         k3d cluster delete portfolio
