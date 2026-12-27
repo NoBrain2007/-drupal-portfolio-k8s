@@ -42,3 +42,7 @@ node_modules/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate*
